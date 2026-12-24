@@ -1,0 +1,65 @@
+{
+  "date": "2026-12",
+  "languages": [
+    {
+      "name": "TypeScript",
+      "share": 46.91
+    },
+    {
+      "name": "Python",
+      "share": 31.03
+    },
+    {
+      "name": "JavaScript",
+      "share": 14.3
+    },
+    {
+      "name": "Shell",
+      "share": 1.85
+    },
+    {
+      "name": "C",
+      "share": 1.5
+    },
+    {
+      "name": "C++",
+      "share": 1.42
+    },
+    {
+      "name": "Go",
+      "share": 1.32
+    },
+    {
+      "name": "PLpgSQL",
+      "share": 0.55
+    },
+    {
+      "name": "PHP",
+      "share": 0.48
+    },
+    {
+      "name": "Rust",
+      "share": 0.31
+    },
+    {
+      "name": "Swift",
+      "share": 0.19
+    },
+    {
+      "name": "Cython",
+      "share": 0.07
+    },
+    {
+      "name": "PowerShell",
+      "share": 0.04
+    },
+    {
+      "name": "VBScript",
+      "share": 0.02
+    },
+    {
+      "name": "Hack",
+      "share": 0
+    }
+  ]
+}

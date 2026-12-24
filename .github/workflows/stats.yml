@@ -1,0 +1,42 @@
+name: Profile images
+
+on:
+  schedule:
+    - cron: "17 11 * * *" # every day, early morning in Vancouver
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["stats/**", ".github/workflows/stats.yml"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: profile-images
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Collect numbers and draw
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 stats/fetch.py > "$RUNNER_TEMP/data.json"
+          python3 stats/render.py "$RUNNER_TEMP/data.json" "$RUNNER_TEMP/images"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); d.pop('days'); print(d)" "$RUNNER_TEMP/data.json"
+      # The images live alone on their own branch, so main gets no daily commits.
+      - name: Publish to the output branch
+        run: |
+          cd "$RUNNER_TEMP/images"
+          git init -q -b output
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Profile images"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" output
+      # GitHub pauses scheduled jobs in quiet repositories after 60 days.
+      - name: Keep the schedule on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/stats.yml/enable"
